@@ -31,7 +31,10 @@
 #xm .wind{animation:wind 1.2s linear infinite alternate}
 @keyframes wind{to{transform:translate(-14px,8px)}}
 #xm svg.art *{stroke-linejoin:round;stroke-linecap:round}
-#xm .enter{animation:enter 4s ease-in-out forwards;transform-origin:0 0}
+#xm .santa{animation:santa 5.2s ease-in-out forwards}
+#xm .drop{animation:drop 5.2s ease-in-out forwards;transform-origin:0 0}
+@keyframes santa{0%{transform:translate(-160px,60px)}40%{transform:translate(170px,175px)}60%{transform:translate(185px,160px)}100%{transform:translate(880px,-40px)}}
+@keyframes drop{0%{transform:translate(-180px,15px) scale(.6)}40%{transform:translate(150px,130px) scale(.6)}60%{transform:translate(190px,115px) scale(.8)}78%{transform:translate(320px,190px) rotate(14deg)}100%{transform:translate(440px,278px) scale(.6)}}
 @keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
 @keyframes enter{0%{transform:translate(-40px,80px) rotate(-18deg) scale(1.3)}40%{transform:translate(170px,190px) rotate(12deg)}70%{transform:translate(270px,120px) rotate(-8deg) scale(.9)}100%{transform:translate(440px,278px) scale(.25);opacity:0}}
 @keyframes xin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -200,8 +203,8 @@
       <rect x="358" y="336" width="164" height="14" rx="7" fill="#fff"/>
       <path d="M258 200Q350 232 440 200T622 200" fill="none" stroke="#2c2440" stroke-width="2"/>
       <g fill="#ffe27a"><circle cx="280" cy="209" r="5"/><circle cx="325" cy="216" r="5"/><circle cx="375" cy="213" r="5"/><circle cx="505" cy="213" r="5"/><circle cx="555" cy="216" r="5"/><circle cx="600" cy="208" r="5"/></g>
-      <path d="M0 385Q180 362 330 384T720 378V420H0Z" fill="#eef2fb"/><g class="enter">${mail}</g></svg>
-    <p class="cap">…然后飘进你的窗户</p>
+      <path d="M0 385Q180 362 330 384T720 378V420H0Z" fill="#eef2fb"/><g class="enter"><g class="santa"><g><path d="M-30 0Q30-10 95 0" stroke="#ffd36b" stroke-width="3" fill="none"/><g transform="translate(75 -5)"><path d="M-2 14l-10 24M8 16l-2 24M30 16l8 22M40 12l14 20" stroke="#6b4226" stroke-width="6" stroke-linecap="round" fill="none"/><ellipse cx="20" cy="8" rx="30" ry="15" fill="#9a6236"/><path d="M38 6L50-20" stroke="#9a6236" stroke-width="14" stroke-linecap="round"/><ellipse cx="55" cy="-23" rx="16" ry="11" fill="#9a6236"/><path d="M48-32q-10-14-4-26M46-45l-9-7M55-33q2-16 14-24M63-46l11-1" stroke="#e8c99a" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="56" cy="-26" r="2.5" fill="#222"/><circle cx="71" cy="-21" r="5" fill="#ff3b30"/></g><circle cx="-62" cy="-12" r="20" fill="#8a5a24"/><path d="M-45 8q-2-40 18-40t20 40Z" fill="#d3132f"/><circle cx="-26" cy="-42" r="13" fill="#ffd9bd"/><path d="M-39-40q13 34 26 0q-13 12-26 0Z" fill="#fff"/><path d="M-40-48q6-30 34-20l8 14-14-4-2 10Z" fill="#d3132f"/><path d="M-41-49h27" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="2" cy="-53" r="6" fill="#fff"/><circle cx="-21" cy="-44" r="2" fill="#222"/><path d="M-18-18L2-30" stroke="#d3132f" stroke-width="10" stroke-linecap="round"/><path d="M-82-14q4 30 26 30H-4q22 0 20-28Q4 6-20 4T-82-14Z" fill="#b30f28" stroke="#ffd36b" stroke-width="3"/><path d="M-78 30H10q18 0 16-16M-55 16v14M-10 16v14" stroke="#ffd36b" stroke-width="5" stroke-linecap="round" fill="none"/></g></g><g class="drop">${mail}</g></g></svg>
+    <p class="cap">…圣诞老人和驯鹿把信送到你的窗前</p>
   </section>
   <section class="sc sc3">
     <svg class="woods" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="270" cy="200" r="110" fill="#fff0b8" opacity=".45"/><circle cx="270" cy="200" r="22" fill="#fffbe0"/>${trunks}<path d="M0 660Q180 620 400 670V800H0Z" fill="#f4f6fd"/></svg>
@@ -233,7 +236,7 @@
   };
   q(".start").onclick = () => {
     show(1);
-    timers = [setTimeout(() => show(2), 4800), setTimeout(finish, 9100)];
+    timers = [setTimeout(() => show(2), 4800), setTimeout(finish, 10500)];
   };
   q(".skip").onclick = finish;
   q(".gift").onclick = () => q(".modal-x").classList.add("on");
